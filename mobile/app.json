@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Kince Store",
+    "slug": "kince-store",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "kincestore",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.kincestore.app",
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": ["tez", "phonepe", "paytmmp", "upi"]
+      }
+    },
+    "plugins": ["expo-secure-store", "expo-apple-authentication"]
+  }
+}
