@@ -1,0 +1,494 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.18);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.28);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.1);
+  --glass-text: #1d1d1f;
+  --glass-muted: #424245;
+  --glass-accent: #0071e3;
+}
+
+.dark {
+  --glass-bg: rgba(20, 20, 30, 0.35);
+  --glass-bg-elevated: rgba(28, 28, 40, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+  --glass-text: #f5f5f7;
+  --glass-muted: #a1a1a6;
+  --glass-accent: #0a84ff;
+}
+
+.liquid-glass-canvas {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.16), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.14), transparent 38%),
+    radial-gradient(circle at 50% 85%, rgba(251, 146, 60, 0.12), transparent 45%),
+    #f5f7fb;
+}
+
+.dark .liquid-glass-canvas {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.18), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.18), transparent 38%),
+    #0b0d14;
+}
+
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  border-radius: 20px;
+  color: var(--glass-text);
+}
+
+.liquid-glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  border-radius: 24px;
+  color: var(--glass-text);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .liquid-glass,
+  .liquid-glass-elevated {
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .dark .liquid-glass,
+  .dark .liquid-glass-elevated {
+    background: rgba(28, 28, 30, 0.92);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass-elevated {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #ffffff;
+  }
+  .dark .liquid-glass,
+  .dark .liquid-glass-elevated {
+    background: #1c1c1e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* iOS Safari & Mobile Compatibility */
+html,
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Prevent iOS Safari auto-zoom on input focus */
+@media screen and (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  button,
+  a {
+    min-height: 44px;
+  }
+}
+
+/* Interaction States & Accessibility */
+:root {
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+  transition: outline-offset var(--motion-fast) var(--motion-ease);
+}
+
+button:active:not(:disabled),
+a.liquid-glass:active {
+  transform: scale(0.97);
+  transition: transform 120ms var(--motion-ease);
+}
+
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: #0071e3;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-to-content:focus {
+  left: 16px;
+}
+
+/* Phase 8: Overflow Fix, Fluid Typography & Nav Animations */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.apple-nav-link {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1d1d1f;
+  opacity: 0.78;
+  transition: opacity 200ms ease, color 200ms ease;
+}
+
+.apple-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #0071e3;
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apple-nav-link:hover,
+.apple-nav-link.active {
+  opacity: 1;
+  color: #0071e3;
+}
+
+.apple-nav-link:hover::after,
+.apple-nav-link.active::after {
+  width: 100%;
+}
+
+/* Exact Typography, Nav, Button & Section Rules */
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  max-width: 65ch;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+h2 {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.apple-nav-link {
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  transition: color 250ms ease, transform 120ms ease;
+}
+
+.apple-nav-link::after {
+  left: 0;
+  width: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apple-nav-link:hover,
+.apple-nav-link.active {
+  color: var(--color-accent);
+}
+
+.apple-nav-link:hover::after,
+.apple-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.apple-nav-link:active {
+  transform: scale(0.96);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.btn-premium {
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.95rem 2rem;
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.btn-premium:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(31, 27, 24, 0.14);
+}
+
+.btn-premium:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Hero & Banner Text Sizing */
+.hero-section {
+  min-height: 60vh;
+  min-height: 60dvh;
+}
+
+@media (min-width: 768px) {
+  .hero-section {
+    min-height: min(75vh, 640px);
+    min-height: min(75dvh, 640px);
+  }
+}
+
+.hero-eyebrow {
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+}
+
+.hero-title {
+  font-size: clamp(3.25rem, 6.5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 12ch;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.65;
+  max-width: 48ch;
+}
+
+.banner-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+
+/* Part A: Section Headings */
+.section-heading-wrap {
+  max-width: 720px;
+  margin: 0 auto 3.5rem;
+  padding-top: 64px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .section-heading-wrap {
+    padding-top: 96px;
+  }
+}
+
+.section-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.section-eyebrow-line {
+  width: 40px;
+  height: 1px;
+  background: var(--color-accent);
+}
+
+.section-eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(0.8rem, 1vw, 0.9rem);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.section-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+@media (min-width: 360px) {
+  .section-heading {
+    white-space: nowrap;
+  }
+}
+
+.section-subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin: 1.25rem auto 0;
+}
+
+.section-divider {
+  display: block;
+  width: 64px;
+  height: 2px;
+  background: var(--color-accent);
+  margin: 2rem auto 0;
+}
+
+/* Part B: Product Cards */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 16px;
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(31, 27, 24, 0.1);
+}
+
+.product-card__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-surface-alt);
+}
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-card__img {
+  transform: scale(1.04);
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.875rem 1rem 1rem;
+  text-align: left;
+}
+
+.product-card__category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+.product-card__title {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--color-text);
+  margin: 0.25rem 0 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(2 * 1.35em);
+}
+
+.product-card__price {
+  margin-top: auto;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
+}

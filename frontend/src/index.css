@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    box-sizing: border-box;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 17px;
+  }
+
+  body {
+    background: var(--color-bg, #faf8f6);
+    color: var(--color-text, #1f1b18);
+    letter-spacing: -0.013em;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: #0071e3;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .apple-title {
+    @apply text-center text-4xl font-bold tracking-tight text-[#1d1d1f];
+    letter-spacing: -0.025em;
+  }
+
+  @media (min-width: 768px) {
+    .apple-title {
+      @apply text-5xl;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .apple-title {
+      @apply text-6xl;
+    }
+  }
+
+  .apple-subtitle {
+    @apply mx-auto mt-4 max-w-2xl text-center text-[#6e6e73];
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .apple-subtitle {
+      font-size: 18px;
+    }
+  }
+
+  .apple-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: #0071e3;
+    padding: 0.625rem 1.5rem;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    transition: all 0.2s ease;
+  }
+
+  .apple-btn:hover {
+    background-color: #0077ed;
+  }
+
+  .apple-btn:active {
+    transform: scale(0.97);
+  }
+
+  .apple-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: #1d1d1f;
+    padding: 0.625rem 1.5rem;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    transition: all 0.2s ease;
+  }
+
+  .apple-btn-dark:hover {
+    background-color: #000000;
+  }
+
+  .apple-btn-dark:active {
+    transform: scale(0.97);
+  }
+
+  .apple-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 2px solid #0071e3;
+    padding: 0.625rem 1.5rem;
+    font-size: 15px;
+    font-weight: 600;
+    color: #0071e3;
+    transition: all 0.2s ease;
+  }
+
+  .apple-btn-outline:hover {
+    background-color: #0071e3;
+    color: #ffffff;
+  }
+
+  .apple-btn-outline:active {
+    transform: scale(0.97);
+  }
+
+  .apple-link {
+    @apply text-sm text-[#0071e3];
+    transition: color 0.3s ease;
+  }
+
+  .apple-link:hover {
+    text-decoration: underline;
+  }
+
+  .apple-nav-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d1d1f;
+    opacity: 0.8;
+    transition: all 0.2s ease;
+  }
+
+  .apple-nav-link:hover {
+    opacity: 1;
+  }
+
+  .apple-card {
+    @apply rounded-3xl bg-white;
+    transition: all 0.5s ease;
+  }
+
+  .apple-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #d2d2d7;
+    background-color: #ffffff;
+    padding: 0.875rem 1rem;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1d1d1f;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  .apple-input::placeholder {
+    color: #86868b;
+  }
+
+  .apple-input:focus {
+    border-color: #0071e3;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+  }
+}
+
+/* ===== Animations ===== */
+
+@keyframes appleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apple-fade-up {
+  animation: appleFadeUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes appleScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.apple-scale-in {
+  animation: appleScaleIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes appleToast {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.apple-toast {
+  animation: appleToast 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.apple-shimmer {
+  background: linear-gradient(90deg, #f5f5f7 25%, #e8e8ed 50%, #f5f5f7 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes appleCartBounce {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.25) rotate(-10deg); }
+  50% { transform: scale(0.9) rotate(10deg); }
+  75% { transform: scale(1.1) rotate(-5deg); }
+}
+
+.apple-cart-bounce {
+  animation: appleCartBounce 0.6s ease-in-out;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.apple-product-hover {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease;
+}
+
+.apple-product-hover:hover {
+  transform: scale(1.025);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.toast-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+  align-items: center;
+}
+
+.toast-item {
+  pointer-events: auto;
+  min-width: 260px;
+  max-width: 400px;
+  background: rgba(29, 29, 31, 0.95);
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(20px);
+}
+
+a.active hr {
+  display: block;
+}
+
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 60ms; }
+.stagger-3 { animation-delay: 120ms; }
+.stagger-4 { animation-delay: 180ms; }
+.stagger-5 { animation-delay: 240ms; }
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #f5f5f7 25%, #e8e8ed 50%, #f5f5f7 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(52, 199, 89, 0); }
+}
+
+.badge-pulse {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  a.active {
+    background-color: black;
+    color: white;
+  }
+}

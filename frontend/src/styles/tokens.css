@@ -1,0 +1,41 @@
+:root {
+  /* Brand & Accent (derived from hero & product image swatches) */
+  --color-primary: #9e3b33;
+  --color-primary-hover: #7f2d27;
+  --color-on-primary: #ffffff;
+  --color-secondary: #1a5673;
+  --color-accent: #c86d51;
+
+  /* Warm Neutrals */
+  --color-bg: #faf8f6;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3efea;
+  --color-border: #e2dbd3;
+  --color-text: #1f1b18;
+  --color-text-muted: #5c534b;
+
+  /* Semantic */
+  --color-success: #1f7a4c;
+  --color-warning: #b45309;
+  --color-error: #b91c1c;
+  --color-info: #1a5673;
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, rgba(31, 27, 24, 0.72), rgba(158, 59, 51, 0.35));
+  --gradient-cta: linear-gradient(135deg, #9e3b33, #c86d51);
+}
+
+.dark {
+  --color-primary: #d46a5e;
+  --color-primary-hover: #e08277;
+  --color-on-primary: #14110f;
+  --color-secondary: #5ba4c7;
+  --color-accent: #e08e73;
+
+  --color-bg: #14110f;
+  --color-surface: #1e1916;
+  --color-surface-alt: #28211d;
+  --color-border: #3a302a;
+  --color-text: #f6f2ee;
+  --color-text-muted: #b8aea5;
+}
