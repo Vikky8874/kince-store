@@ -10,7 +10,6 @@ const router = express.Router();
 const aiLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 10,
-  keyGenerator: (req) => req.userId || req.ip,
   standardHeaders: true,
   legacyHeaders: false,
   handler: (_req, res) => {
