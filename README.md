@@ -1,8 +1,12 @@
 # Kince Store — Full-Stack MERN + iOS E-Commerce
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/Vikky8874/kince-store/actions/workflows/ci.yml/badge.svg)](https://github.com/Vikky8874/kince-store/actions/workflows/ci.yml)
 
-**Built by [Your Name] — open to opportunities**
+**Built by Vikas Chauhan — open to opportunities**
+
+- **Live Demo**: https://vikas-store.vercel.app
+- **Backend API**: https://kince-store.onrender.com
+- **Note**: *Waking up the demo server on the first load can take up to a minute (Render free tier).*
 
 A production-ready, UPI-first Indian e-commerce platform with a **Node/Express/MongoDB** backend, **React + Vite + Tailwind (iOS Liquid Glass)** web storefront, and **Expo React Native** iOS app sharing one API.
 
