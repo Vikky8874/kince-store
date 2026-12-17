@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info:
+  title: Kince E-Commerce API
+  version: 1.0.0
+paths:
+  /api/auth/register:
+    post:
+      summary: Register a new customer
+  /api/auth/login:
+    post:
+      summary: Login with email and password
+  /api/product:
+    get:
+      summary: List products with filters, sorting, and pagination
+  /api/cart/quote:
+    post:
+      summary: Calculate subtotal, coupon discount, delivery, GST, and COD eligibility
+  /api/payment/razorpay/create-order:
+    post:
+      summary: Create a Razorpay UPI-first order
+  /api/payment/razorpay/webhook:
+    post:
+      summary: Idempotent Razorpay webhook receiver
